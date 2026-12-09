@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(\\Delta\\) be a finite normal pure simplicial complex of dimension \\(d-1\\) on \\(n\\) vertices.",
+      "id": "finite-domain",
+      "lean_fragment": "∀ (n d k : ℕ) (K : AbstractSimplicialComplex (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(k\\) be an integer with \\(2\\le k\\le d-2\\).",
+      "id": "parameter-range",
+      "lean_fragment": "2 ≤ k → k + 2 ≤ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pure complex of dimension \\(d-1\\) has a facet, and every facet has \\(d\\) vertices.",
+      "id": "facets-and-purity",
+      "lean_fragment": "(∃ F, BenedettiMenara.IsFacet K F) ∧\n    ∀ F, BenedettiMenara.IsFacet K F → F.card = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its dual graph has the facets as vertices and joins distinct facets whose intersection has \\(d-1\\) vertices.",
+      "id": "dual-graph-adjacency",
+      "lean_fragment": "SimpleGraph.fromRel fun F H => (F.val ∩ H.val).card + 1 = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Normality means that for every face, including the empty face, the facets containing that face induce a connected subgraph of the dual graph.",
+      "id": "facewise-normality",
+      "lean_fragment": "∀ sigma : Finset (Fin n), BenedettiMenara.AugmentedFace K sigma →\n    ((BenedettiMenara.dualGraph K d).induce {F | sigma ⊆ F.val}).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that \\(\\Delta\\) satisfies \\((G_k)\\), meaning that it has no minimal nonface \\(M\\) with \\(3\\le |M|\\le d-k\\).",
+      "id": "minimal-nonface-gap",
+      "lean_fragment": "∀ M : Finset (Fin n),\n    (¬ BenedettiMenara.AugmentedFace K M ∧\n      ∀ T : Finset (Fin n), T ⊂ M → BenedettiMenara.AugmentedFace K T) →\n    ¬ (3 ≤ M.card ∧ M.card + k ≤ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\widehat{\\Delta}\\) be the flag completion of \\(\\Delta\\), the clique complex of its \\(1\\)-skeleton, and suppose that \\(\\widehat{\\Delta}\\) is pure of dimension \\(d-1\\).",
+      "id": "flag-completion",
+      "lean_fragment": "faces := {s | s.Nonempty ∧ (BenedettiMenara.skeleton K).IsClique (s : Set (Fin n))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and suppose that \\(\\widehat{\\Delta}\\) is pure of dimension \\(d-1\\).\n\nMust \\(\\widehat{\\Delta}\\) be normal?",
+      "id": "affirmative-implication",
+      "lean_fragment": "BenedettiMenara.Gap K d k → BenedettiMenara.Pure C d → BenedettiMenara.Normal C d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b28e350e4b3a467519a8e3136cc892922335ac4",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full affirmative implication. The pinned TrureTuring refutation supplies a ten-vertex counterexample with d = 4 and k = 2.",
+      "credit": "Bruno Benedetti and Giuliamaria Menara posed Question 9.1 and account for the k ≤ 1 case in Proposition 3.5 and Remark 3.4. TrureTuring contributors supplied the formal refutation for the registered range.",
+      "motivation": "Question 9.1 asks whether the normality hypothesis on the flag completion in Main Theorem A follows from the remaining assumptions.",
+      "statement": "Let \\(\\Delta\\) be a finite normal pure simplicial complex of dimension \\(d-1\\) on \\(n\\) vertices. Let \\(k\\) be an integer with \\(2\\le k\\le d-2\\). Suppose that \\(\\Delta\\) satisfies \\((G_k)\\), meaning that it has no minimal nonface \\(M\\) with \\(3\\le |M|\\le d-k\\). Let \\(\\widehat{\\Delta}\\) be the flag completion of \\(\\Delta\\), the clique complex of its \\(1\\)-skeleton, and suppose that \\(\\widehat{\\Delta}\\) is pure of dimension \\(d-1\\).\n\nMust \\(\\widehat{\\Delta}\\) be normal?",
+      "title": "Does flag completion preserve normality? (Benedetti–Menara, Question 9.1)"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化了有限纯单纯复形上的完整肯定命题。固定的 TrureTuring 声明给出十顶点反例，其中 d = 4 且 k = 2。",
+      "credit": "Bruno Benedetti 与 Giuliamaria Menara 在预印本第一版提出问题 9.1，并在命题 3.5 和评注 3.4 说明 k ≤ 1 时的保持性。登记范围内的形式化否证由 TrureTuring 贡献者给出。",
+      "motivation": "问题 9.1 询问主定理 A 的直径上界所要求的旗完备化正规性，能否由其余假设推出。",
+      "statement": "设 \\(\\Delta\\) 是一个有 \\(n\\) 个顶点、维数为 \\(d-1\\) 的有限正规纯单纯复形。取整数 \\(k\\) 满足 \\(2\\le k\\le d-2\\)。假设 \\(\\Delta\\) 满足条件 \\((G_k)\\)，即没有满足 \\(3\\le |M|\\le d-k\\) 的极小非面 \\(M\\)。记 \\(\\widehat{\\Delta}\\) 为 \\(\\Delta\\) 的旗完备化，即其 \\(1\\) 维骨架的团复形，并假设 \\(\\widehat{\\Delta}\\) 也是维数为 \\(d-1\\) 的纯复形。\n\n\\(\\widehat{\\Delta}\\) 是否必为正规复形？",
+      "title": "旗完备化是否保持正规性？（Benedetti–Menara，问题 9.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-140219-B0D1-BenedettiMenaraFlagCompletionNormality",
+  "review_scope": {
+    "boundary_cases": "The empty face selects the full dual graph and a facet selects a singleton. The gap is vacuous at k = d − 2, including d = 4 and k = 2.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition asserts normality of the flag completion, requiring connected induced dual graphs at all of its faces.",
+      "correspondence": "The domain Fin n comes from finite relabelling. Facet cardinality d and the numeric bounds using addition recover the paper’s dimensions and size intervals.",
+      "definitions": "The target uses maximal faces of cardinality d, dual adjacency across a ridge, facewise connectivity including the empty face, the clique complex of the one-skeleton and the minimal-nonface size exclusion.",
+      "hypotheses": "The input is finite and normal pure of dimension d − 1, with 2 ≤ k ≤ d − 2. It satisfies G_k and its flag completion is pure of the same dimension.",
+      "reviewer": "site-review-eK353Jbivbp66cOmR5ybzFKQd5llKeiLpmPsGwgflmM",
+      "scope": "The target covers the complete Question 9.1. Remark 3.4 gives the same question and records the k ≤ 1 result. Main Theorem A assumes completion normality in its diameter bound.",
+      "source_statement": "Question 9.1 on printed p. 21 asks whether normality of the flag completion follows from normality of the original complex, the gap condition and purity of the completion in Main Theorem A with k ≥ 2."
+    },
+    "dependencies": "The frozen target imports Mathlib and supplies the predicates locally. The proof cites the complete negation of the corresponding claim at the pinned TrureTuring revision.",
+    "domains": "Natural n and d give the finite vertex count and rank. Natural k covers the source’s positive integer interval. Every vertex of Fin n occurs as a singleton.",
+    "nonvacuity": "Purity supplies facets, and finiteness puts each face in a facet. Full simplices and the ten-vertex counterexample satisfy the antecedents.",
+    "preparer": "site-publication-1b28e350e4b3a467519a8e3136cc892922335ac4",
+    "reviewer": "site-review-eK353Jbivbp66cOmR5ybzFKQd5llKeiLpmPsGwgflmM",
+    "source_sha256": "e5c33378115fd2f92fb733abadf6d3a8fd85d11b7f17e42e88d456149b196f48",
+    "target_digest": "d008fe3a2e4d52a09f9fae10644f6710d78269bc88898fab56a3fd59a2b6fb59"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bruno Benedetti",
+      "Giuliamaria Menara"
+    ],
+    "locator": "arXiv:2611.08071v1, §9, Question 9.1 (printed p. 21), using the setup of Main Theorem A (printed p. 2).",
+    "path": "README.md",
+    "prior_credit": "Benedetti and Menara establish preservation in the range k ≤ 1 in Proposition 3.5 and the discussion in Remark 3.4. The TrureTuring contributors refute the assertion of Question 9.1 in BenedettiMenaraNormalityRefutation.result with a ten-vertex complex at d = 4 and k = 2.",
+    "revision": "1b28e350e4b3a467519a8e3136cc892922335ac4",
+    "sha256": "e5c33378115fd2f92fb733abadf6d3a8fd85d11b7f17e42e88d456149b196f48"
+  },
+  "source_digest": "e5c33378115fd2f92fb733abadf6d3a8fd85d11b7f17e42e88d456149b196f48",
+  "sources": {
+    "README.md": {
+      "sha256": "e5c33378115fd2f92fb733abadf6d3a8fd85d11b7f17e42e88d456149b196f48"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A facet is an inclusion-maximal face. -/\ndef BenedettiMenara.IsFacet {n : ℕ} (K : AbstractSimplicialComplex (Fin n))\n    (F : Finset (Fin n)) : Prop :=\n  F ∈ K ∧ ∀ T : Finset (Fin n), T ∈ K → F ⊆ T → T = F\n\n/-- Purity of dimension d - 1, with a nonempty set of facets. -/\ndef BenedettiMenara.Pure {n : ℕ} (K : AbstractSimplicialComplex (Fin n)) (d : ℕ) : Prop :=\n  (∃ F, BenedettiMenara.IsFacet K F) ∧\n    ∀ F, BenedettiMenara.IsFacet K F → F.card = d\n\ndef BenedettiMenara.dualGraph {n : ℕ} (K : AbstractSimplicialComplex (Fin n)) (d : ℕ) :\n    SimpleGraph {F : Finset (Fin n) // BenedettiMenara.IsFacet K F} :=\n  SimpleGraph.fromRel fun F H => (F.val ∩ H.val).card + 1 = d\n\n/-- The empty face is included in the paper's face convention. -/\ndef BenedettiMenara.AugmentedFace {n : ℕ} (K : AbstractSimplicialComplex (Fin n))\n    (s : Finset (Fin n)) : Prop :=\n  s = ∅ ∨ s ∈ K.toPreAbstractSimplicialComplex\n\n/-- Each face induces a connected graph on the facets containing it. -/\ndef BenedettiMenara.Normal {n : ℕ} (K : AbstractSimplicialComplex (Fin n)) (d : ℕ) : Prop :=\n  ∀ sigma : Finset (Fin n), BenedettiMenara.AugmentedFace K sigma →\n    ((BenedettiMenara.dualGraph K d).induce {F | sigma ⊆ F.val}).Connected\n\ndef BenedettiMenara.skeleton {n : ℕ} (K : AbstractSimplicialComplex (Fin n)) :\n    SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel fun u v => ({u, v} : Finset (Fin n)) ∈ K\n\ndef BenedettiMenara.flagCompletion {n : ℕ} (K : AbstractSimplicialComplex (Fin n)) :\n    AbstractSimplicialComplex (Fin n) where\n  faces := {s | s.Nonempty ∧ (BenedettiMenara.skeleton K).IsClique (s : Set (Fin n))}\n  isRelLowerSet_faces := by\n    intro s hs\n    refine ⟨hs.1, ?_⟩\n    intro t hts ht\n    exact ⟨ht, hs.2.subset (by exact_mod_cast hts)⟩\n  singleton_mem v := ⟨Finset.singleton_nonempty v,\n    by simpa only [Finset.coe_singleton] using\n      (BenedettiMenara.skeleton K).isClique_singleton v⟩\n\n/-- The gap condition G_k for a complex of dimension d - 1. -/\ndef BenedettiMenara.Gap {n : ℕ} (K : AbstractSimplicialComplex (Fin n)) (d k : ℕ) : Prop :=\n  ∀ M : Finset (Fin n),\n    (¬ BenedettiMenara.AugmentedFace K M ∧\n      ∀ T : Finset (Fin n), T ⊂ M → BenedettiMenara.AugmentedFace K T) →\n    ¬ (3 ≤ M.card ∧ M.card + k ≤ d)\n\n/-- The affirmative assertion of Benedetti–Menara, Question 9.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n d k : ℕ) (K : AbstractSimplicialComplex (Fin n)),\n    let C := BenedettiMenara.flagCompletion K\n    2 ≤ k → k + 2 ≤ d → BenedettiMenara.Pure K d → BenedettiMenara.Normal K d →\n      BenedettiMenara.Gap K d k → BenedettiMenara.Pure C d → BenedettiMenara.Normal C d\n",
+    "state": "preparing",
+    "target_digest": "d008fe3a2e4d52a09f9fae10644f6710d78269bc88898fab56a3fd59a2b6fb59"
+  },
+  "target_id": "proposition"
+}

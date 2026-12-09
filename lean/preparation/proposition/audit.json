@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There is no admissible instance at n = 0. When n = d the full simplex is admitted and has one facet.",
+      "clause": "finite-domain",
+      "conclusion": "The implication applies to every finite original complex meeting the stated conditions and asks for normality of its completion.",
+      "definitions": "AbstractSimplicialComplex gives closure under nonempty subsets and contains every singleton in Fin n. AugmentedFace supplies the empty face.",
+      "dependencies": "Mathlib supplies Fin, Finset and AbstractSimplicialComplex as the finite face representation.",
+      "hypotheses": "Pure K d and Normal K d apply to the original K. The parameter bounds give d ≥ 4 and purity then gives n ≥ d.",
+      "nonvacuity": "A full simplex on d ≥ 4 vertices satisfies the input assumptions, including the facewise normality and gap requirements.",
+      "quantifiers": "For every natural n the quantifier ranges over every complex K on Fin n. Finite relabelling covers any n-vertex complex.",
+      "scope_and_credit": "The finite vertex domain is the one used in Benedetti and Menara’s Main Theorem A on p. 2, invoked in Question 9.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. The first legal pair is d = 4 and k = 2. At k = d − 2 the forbidden size interval is empty.",
+      "clause": "parameter-range",
+      "conclusion": "Completion normality is required at every legal k when the remaining antecedents are satisfied.",
+      "definitions": "The closed interval from 2 to d − 2 is expressed by 2 ≤ k and k + 2 ≤ d on naturals.",
+      "dependencies": "Natural number addition expresses the upper bound while preserving the entire integer interval in the paper.",
+      "hypotheses": "Question 9.1 imposes k ≥ 2 and the gap setup of Main Theorem A imposes k ≤ d − 2.",
+      "nonvacuity": "At d = 4 and k = 2 the full simplex on four vertices satisfies every antecedent.",
+      "quantifiers": "The proposition quantifies over every k subject to the two bounds. The lower bound makes natural k cover the paper’s positive integers.",
+      "scope_and_credit": "Question 9.1 and part (Ia) give the range. Proposition 3.5 and Remark 3.4 record the already proved k ≤ 1 range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain has positive rank. The finite complex admits maximal faces and a pure complex with one facet is included.",
+      "clause": "facets-and-purity",
+      "conclusion": "The normality conclusion for C is computed at the prescribed dimension using the facets of C.",
+      "definitions": "IsFacet requires F to be a face and every face containing it to equal F. A d-vertex facet has dimension d − 1.",
+      "dependencies": "Finite faces are represented as finsets. Finset inclusion and cardinality implement maximality and rank.",
+      "hypotheses": "Pure K d and Pure C d impose this definition on the original complex and its completion, respectively.",
+      "nonvacuity": "A simplex supplies a facet of the required size, so the existential and universal conditions can hold together.",
+      "quantifiers": "Purity requires a facet and assigns cardinality d to every inclusion-maximal face of the complex.",
+      "scope_and_credit": "Question 9.1 uses the pure dimension convention of Main Theorem A for both complexes on p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-facet graph has no edges. A pair intersecting in at most d − 2 vertices fails the ridge test.",
+      "clause": "dual-graph-adjacency",
+      "conclusion": "Normality for each complex uses these edges inside the graph induced on the facets containing the given face.",
+      "definitions": "Two rank-d facets share a ridge precisely when their intersection has d − 1 vertices. Adding one expresses this cardinality test.",
+      "dependencies": "Mathlib SimpleGraph.fromRel adds distinctness and symmetrizes the relation. Finset intersection cardinality is already symmetric.",
+      "hypotheses": "The purity premises fix rank d for the corresponding complexes, so the graph uses the ridge dimensions in the source.",
+      "nonvacuity": "Each pure complex has graph vertices. For example, two tetrahedra glued along a triangle yield a dual edge.",
+      "quantifiers": "The dual graph examines pairs from the subtype of all facets of the given complex. SimpleGraph.fromRel requires distinct endpoints.",
+      "scope_and_credit": "The authors describe the same dual edges as moves across faces of dimension d − 2 in the introduction on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty face gives the entire dual graph. A facet gives a single vertex, and any nonempty face is contained in a facet.",
+      "clause": "facewise-normality",
+      "conclusion": "Normal C d requires connectivity on each induced graph belonging to a face of the completion.",
+      "definitions": "AugmentedFace admits the empty set and the ordinary face predicate. The graph is induced on exactly the facets that contain sigma.",
+      "dependencies": "Mathlib provides induced graphs and nonempty path connectivity. The local AugmentedFace supplies the empty-face case.",
+      "hypotheses": "Normal K d is an antecedent. Each call to Normal in the implication uses the same rank as the corresponding purity premise.",
+      "nonvacuity": "The finite pure hypotheses supply a vertex in every such induced graph, so nonempty connectivity agrees with the source convention.",
+      "quantifiers": "The universal quantifier runs over all finite sets sigma passing the augmented face predicate.",
+      "scope_and_credit": "The first paragraph of p. 1 includes the empty face explicitly. Question 9.1 uses this full normality condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Missing edges are allowed. At k = d − 2 the forbidden interval is empty, and at k = d − 3 only size three is forbidden.",
+      "clause": "minimal-nonface-gap",
+      "conclusion": "The condition excludes exactly the minimal nonfaces of sizes from 3 through d − k before testing completion normality.",
+      "definitions": "A minimal nonface has no augmented face membership and all its proper subsets have such membership. The forbidden interval includes both bounds.",
+      "dependencies": "Finset proper inclusion implements minimality and natural addition equivalent to the source size bound keeps both endpoints.",
+      "hypotheses": "Gap K d k is a premise on the original K using its rank d and the universally quantified gap parameter k.",
+      "nonvacuity": "For k < d − 2 the interval is nonempty. For each legal k a full simplex satisfies the gap because it has no minimal nonfaces.",
+      "quantifiers": "The condition checks every M and every proper subset T of M in the same finite vertex set.",
+      "scope_and_credit": "Part (Ia) on p. 2 defines the forbidden sizes and explicitly identifies the vacuous endpoint used by the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "AugmentedFace includes the empty clique in normality. A clique of size greater than d would violate the same-dimension purity hypothesis.",
+      "clause": "flag-completion",
+      "conclusion": "The conclusion applies Normal C d to this specific clique complex using its own facets and induced graphs.",
+      "definitions": "The skeleton connects distinct vertices exactly when their pair is a face. The completion takes the clique complex on the original vertex set.",
+      "dependencies": "Mathlib supplies SimpleGraph.IsClique, its subset rule and singleton cliques. These give the required complex fields.",
+      "hypotheses": "Pure C d requires every maximal clique to have size d and requires a facet. The completion constructor supplies singleton faces and downward closure.",
+      "nonvacuity": "For K a full simplex the skeleton is complete and the completion is the same simplex, so the purity premise is attained.",
+      "quantifiers": "The let binding fixes C for each original K. Its nonempty faces comprise all finite cliques in the skeleton of K.",
+      "scope_and_credit": "Part (Ia) on p. 2 defines flag completion. Question 9.1 retains the same pure dimension required in Main Theorem A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 4 and k = 2 the gap is vacuous and the two purity and input normality premises still apply. The consequent covers all completion face stars.",
+      "clause": "affirmative-implication",
+      "conclusion": "The registered implication states preservation. The proof is a separate disproof, applying the upstream result of type ¬ claim to the frozen negation.",
+      "definitions": "The same facet rank and normality definitions apply to K and C. The last premise is purity of C of dimension d − 1.",
+      "dependencies": "Mathlib supports the locally defined target. Solution.lean directly cites the negation of the matching claim at the pinned TrureTuring revision.",
+      "hypotheses": "The antecedents are the two numeric bounds, purity and normality of K, the gap condition on K, and same-rank purity of C.",
+      "nonvacuity": "The pinned witness satisfies every premise at n = 10, d = 4 and k = 2. Two facets in its completion have a disconnected edge star.",
+      "quantifiers": "The affirmative assertion is universal over all admissible parameters and original complexes, with the completion determined by the input.",
+      "scope_and_credit": "Benedetti and Menara posed Question 9.1 in arXiv v1. The formal refutation is credited to the TrureTuring contributors and the k ≤ 1 result to the paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee422764b10ddabb848b6aab8d0c241efd02e2bdfabbf6b85415e0c81a7b6799",
+  "repository": "lean4human/L4H-20261209-140219-B0D1-BenedettiMenaraFlagCompletionNormality",
+  "reviewer_operation": "site-review-eK353Jbivbp66cOmR5ybzFKQd5llKeiLpmPsGwgflmM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Question 9.1 and its repeat in Remark 3.4 against the definitions on printed pp. 1–2, the setup of Main Theorem A and Proposition 3.5. The frozen README and Target account for the same finite vertex domain, pure rank of both complexes, every face in the normality test, every minimal nonface in the gap, the full parameter range and the affirmative implication. The related example in §8.3 changes dimension under completion. Questions 9.2–9.6 and Conjecture 7.1 concern other conditions or diameter bounds. The refutation is attributed to the pinned TrureTuring result.",
+  "source_digest": "e5c33378115fd2f92fb733abadf6d3a8fd85d11b7f17e42e88d456149b196f48",
+  "target_id": "proposition"
+}
