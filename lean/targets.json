@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-140219-B0D1-BenedettiMenaraFlagCompletionNormality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(\\Delta\\) be a finite normal pure simplicial complex of dimension \\(d-1\\) on \\(n\\) vertices. Let \\(k\\) be an integer with \\(2\\le k\\le d-2\\). Suppose that \\(\\Delta\\) satisfies \\((G_k)\\), meaning that it has no minimal nonface \\(M\\) with \\(3\\le |M|\\le d-k\\). Let \\(\\widehat{\\Delta}\\) be the flag completion of \\(\\Delta\\), the clique complex of its \\(1\\)-skeleton, and suppose that \\(\\widehat{\\Delta}\\) is pure of dimension \\(d-1\\).\n\nMust \\(\\widehat{\\Delta}\\) be normal?",
+          "title": "Does flag completion preserve normality? (Benedetti–Menara, Question 9.1)",
+          "value": "The question asks whether the normality hypothesis on the flag completion in Main Theorem A follows from the other hypotheses of its diameter bound."
+        },
+        "zh": {
+          "statement": "设 \\(\\Delta\\) 是一个有 \\(n\\) 个顶点、维数为 \\(d-1\\) 的有限正规纯单纯复形。取整数 \\(k\\) 满足 \\(2\\le k\\le d-2\\)。假设 \\(\\Delta\\) 满足条件 \\((G_k)\\)，即没有满足 \\(3\\le |M|\\le d-k\\) 的极小非面 \\(M\\)。记 \\(\\widehat{\\Delta}\\) 为 \\(\\Delta\\) 的旗完备化，即其 \\(1\\) 维骨架的团复形，并假设 \\(\\widehat{\\Delta}\\) 也是维数为 \\(d-1\\) 的纯复形。\n\n\\(\\widehat{\\Delta}\\) 是否必为正规复形？",
+          "title": "旗完备化是否保持正规性？（Benedetti–Menara，问题 9.1）",
+          "value": "这个问题考察主定理 A 的直径上界中，旗完备化的正规性是否可由其余假设推出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bruno Benedetti",
+          "Giuliamaria Menara"
+        ],
+        "locator": "arXiv:2611.08071v1, §9, Question 9.1 (printed p. 21), using the setup of Main Theorem A (printed p. 2).",
+        "path": "README.md",
+        "prior_credit": "Benedetti and Menara establish preservation in the range k ≤ 1 in Proposition 3.5 and the discussion in Remark 3.4. The TrureTuring contributors refute the assertion of Question 9.1 in BenedettiMenaraNormalityRefutation.result with a ten-vertex complex at d = 4 and k = 2.",
+        "revision": "1b28e350e4b3a467519a8e3136cc892922335ac4",
+        "sha256": "e5c33378115fd2f92fb733abadf6d3a8fd85d11b7f17e42e88d456149b196f48"
+      },
+      "state": "preparing",
+      "target_digest": "d008fe3a2e4d52a09f9fae10644f6710d78269bc88898fab56a3fd59a2b6fb59"
+    }
+  }
 }
