@@ -24,6 +24,30 @@
           "value": "这个问题考察主定理 A 的直径上界中，旗完备化的正规性是否可由其余假设推出。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty face selects the full dual graph and a facet selects a singleton. The gap is vacuous at k = d − 2, including d = 4 and k = 2.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition asserts normality of the flag completion, requiring connected induced dual graphs at all of its faces.",
+          "correspondence": "The domain Fin n comes from finite relabelling. Facet cardinality d and the numeric bounds using addition recover the paper’s dimensions and size intervals.",
+          "definitions": "The target uses maximal faces of cardinality d, dual adjacency across a ridge, facewise connectivity including the empty face, the clique complex of the one-skeleton and the minimal-nonface size exclusion.",
+          "hypotheses": "The input is finite and normal pure of dimension d − 1, with 2 ≤ k ≤ d − 2. It satisfies G_k and its flag completion is pure of the same dimension.",
+          "reviewer": "site-review-eK353Jbivbp66cOmR5ybzFKQd5llKeiLpmPsGwgflmM",
+          "scope": "The target covers the complete Question 9.1. Remark 3.4 gives the same question and records the k ≤ 1 result. Main Theorem A assumes completion normality in its diameter bound.",
+          "source_statement": "Question 9.1 on printed p. 21 asks whether normality of the flag completion follows from normality of the original complex, the gap condition and purity of the completion in Main Theorem A with k ≥ 2."
+        },
+        "dependencies": "The frozen target imports Mathlib and supplies the predicates locally. The proof cites the complete negation of the corresponding claim at the pinned TrureTuring revision.",
+        "domains": "Natural n and d give the finite vertex count and rank. Natural k covers the source’s positive integer interval. Every vertex of Fin n occurs as a singleton.",
+        "evidence": {
+          "audit_sha256": "2f6160ff522483d9953b61c16c62baf4f3ea772691898f3d566ad10e75841e82",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee422764b10ddabb848b6aab8d0c241efd02e2bdfabbf6b85415e0c81a7b6799"
+        },
+        "nonvacuity": "Purity supplies facets, and finiteness puts each face in a facet. Full simplices and the ten-vertex counterexample satisfy the antecedents.",
+        "preparer": "site-publication-1b28e350e4b3a467519a8e3136cc892922335ac4",
+        "reviewer": "site-review-eK353Jbivbp66cOmR5ybzFKQd5llKeiLpmPsGwgflmM",
+        "source_sha256": "e5c33378115fd2f92fb733abadf6d3a8fd85d11b7f17e42e88d456149b196f48",
+        "target_digest": "d008fe3a2e4d52a09f9fae10644f6710d78269bc88898fab56a3fd59a2b6fb59"
+      },
       "source": {
         "authors": [
           "Bruno Benedetti",
@@ -35,7 +59,7 @@
         "revision": "1b28e350e4b3a467519a8e3136cc892922335ac4",
         "sha256": "e5c33378115fd2f92fb733abadf6d3a8fd85d11b7f17e42e88d456149b196f48"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d008fe3a2e4d52a09f9fae10644f6710d78269bc88898fab56a3fd59a2b6fb59"
     }
   }
